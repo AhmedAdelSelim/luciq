@@ -1,0 +1,20 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  username: <%= ENV.fetch("MYSQL_USER", "root") %>
+  password: <%= ENV.fetch("MYSQL_PASSWORD", "") %>
+  host: <%= ENV.fetch("MYSQL_HOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("MYSQL_PORT", "3306") %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("MYSQL_DB", "luci_q_development") %>
+
+test:
+  <<: *default
+  database: luci_q_test
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("MYSQL_DB", "luci_q_production") %>
